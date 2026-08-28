@@ -6,7 +6,7 @@
 - CD into `./workloads/spring-eda-tgt` from Windows CMD
 - Basic build `mvn clean package -DskipTests` or `sh run/build.sh`
 - Basic run `java -jar ./target/spring-eda-tgt-0.0.1-SNAPSHOT.jar` or `sh run/start.sh`
-- Find the demo endpoint at `http://localhost:8080/spring-eda-tgt/api/demo`
+- Find the demo endpoint at `http://localhost:8082/spring-eda-tgt/api/demo`
 
 ## Database connection
 
@@ -23,7 +23,7 @@
 - We can run `run/dck-rebuild.sh` or `run/dck-rebuild-tinet.sh` to build the image depending on if we are inside or outside of TI network respectively
   - they each use a different Dockerfile
 - We can run `run/dck-run` to run the image
-- Find the demo endpoint at `http://localhost:8080/spring-eda-tgt/api/demo`
+- Find the demo endpoint at `http://localhost:8082/spring-eda-tgt/api/demo`
 - This used to work inside VPN but currently made to work outside due to some other issues [CAVEAT]
 
 #### Database connection for docker containers

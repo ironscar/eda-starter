@@ -6,7 +6,7 @@
 - CD into `./workloads/spring-eda-src` from Windows CMD
 - Basic build `mvn clean package -DskipTests` or `sh run/build.sh`
 - Basic run `java -jar ./target/spring-eda-src-0.0.1-SNAPSHOT.jar` or `sh run/start.sh`
-- Find the demo endpoint at `http://localhost:8080/spring-eda-src/api/demo`
+- Find the demo endpoint at `http://localhost:8081/spring-eda-src/api/demo`
 
 ## Database connection
 
@@ -23,7 +23,7 @@
 - We can run `run/dck-rebuild.sh` or `run/dck-rebuild-tinet.sh` to build the image depending on if we are inside or outside of TI network respectively
   - they each use a different Dockerfile
 - We can run `run/dck-run` to run the image
-- Find the demo endpoint at `http://localhost:8080/spring-eda-src/api/demo`
+- Find the demo endpoint at `http://localhost:8081/spring-eda-src/api/demo`
 
 #### Database connection for docker containers
 
