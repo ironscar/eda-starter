@@ -11,9 +11,14 @@ This project is for looking into event-driven architectures and patterns primari
 ## Getting started
 
 - Login to WSL distribution
-- `docker start pgdb1`: starts the PGDB1 postgres container (currently used by both containers but needs to be created for the first time)
-- `docker network create kdnet`: create a docker network so that the containers can communicate directly to each other
-- `docker network connect kdnet pgdb1`: connect the postgres container to the docker network (or just create the postgres container with `--network kdnet` after network creation)
+- First time:
+  - Pull required images in TI network
+    - `artifactory.itg.ti.com/docker-public/postgres:18.1-alpine` (Postgres DB)
+    - `artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21` (Maven Build)
+    - `artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine` (Java Run)
+  - `docker network create kdnet`: create a docker network so that the containers can communicate directly to each other
+  - `docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine`: creates a Postgres container
+- `docker start pgdb1`: starts the Postgres container if not already reunning
 - `cd workloads/spring-eda-src && sh run/dck-rebuild.sh && sh run/dck-run.sh && cd ../..`: runs the Spring EDA source container (this is for outside TI network, inside TI network use `dck-rebuild-tinet.sh`)
 - `cd workloads/spring-eda-tgt && sh run/dck-rebuild.sh && sh run/dck-run.sh && cd ../..`: runs the Spring EDA target container (this is for outside TI network, inside TI network use `dck-rebuild-tinet.sh`)
 - Find the demo endpoints at `http://localhost:8081/spring-eda-src/api/demo` and `http://localhost:8082/spring-eda-tgt/api/demo`
