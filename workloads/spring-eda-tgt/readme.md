@@ -3,9 +3,9 @@
 ## Traditional Build and Run
 
 - Currently running with JDK25 so have to make sure JDK in POM is 25
-- CD into `./workloads/spring-eda-tgt`
-- Basic build `mvn clean package -DskipTests`
-- Basic run `java -jar ./target/spring-eda-tgt-0.0.1-SNAPSHOT.jar`
+- CD into `./workloads/spring-eda-tgt` from Windows CMD
+- Basic build `mvn clean package -DskipTests` or `sh run/build.sh`
+- Basic run `java -jar ./target/spring-eda-tgt-0.0.1-SNAPSHOT.jar` or `sh run/start.sh`
 - Find the demo endpoint at `http://localhost:8080/spring-eda-tgt/api/demo`
 
 ## Database connection
@@ -19,7 +19,7 @@
 ### Dockerfile
 
 - Could only find Maven for JDK21 in artifactory so have to update JDK in POM to 21 but we will run it with JRE25
-- We can run `run/dck-build.sh` for the first time and `run/dck-rebuild.sh` for next time, to build the image
+- We can run `run/dck-rebuild.sh` to build the image (or just run the required stuff in it manually if errors due to non-existing image/container)
 - We can run `run/dck-run` to run the image
 - Find the demo endpoint at `http://localhost:8080/spring-eda-tgt/api/demo`
 - This used to work inside VPN but currently made to work outside due to some other issues [CAVEAT]
