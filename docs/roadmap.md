@@ -62,3 +62,5 @@ To test all the dynamic scenarios in each of the setup scenarios
 - Producer sends event which will fail all the time and after 3 retries by any consumer group, must get routed to a dead-letter queue
 - Test consumers pulling one event at a time (the failure event can be somewhere in the middle)
 - Test consumers pulling multiple events at a time
+- Test what happens if all consumers in one consumer group are down while others are up
+- Test what happens if all consumers in all consumer groups are down
