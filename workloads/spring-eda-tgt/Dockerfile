@@ -6,14 +6,9 @@ WORKDIR /app
 
 # copy settings.xml, pom and cache dependencies until pom changes
 COPY pom.xml ./
-# bindings were to copy a custom settings.xml to work with corporate registries behind firewall
-# COPY bindings/maven/settings.xml ./
-# RUN mvn -s ./settings.xml dependency:go-offline
 
 # copy source code
 COPY src ./src
-# run using custom settings.xml (temp disabled due to other issues)
-# RUN mvn -s ./settings.xml clean package -DskipTests
 RUN mvn clean package -DskipTests
 
 # ------------------------------------------------------------------------------------- #

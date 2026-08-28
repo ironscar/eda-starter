@@ -11,6 +11,7 @@
 ## Database connection
 
 - Works directly wnen DB is run in localhost with connection URL as `jdbc:postgresql://localhost:5432/postgres`
+- Database setup scripts in `resources/test.sql`
 
 ---
 
@@ -19,10 +20,10 @@
 ### Dockerfile
 
 - Could only find Maven for JDK21 in artifactory so have to update JDK in POM to 21 but we will run it with JRE25
-- We can run `run/dck-rebuild.sh` to build the image (or just run the required stuff in it manually if errors due to non-existing image/container)
+- We can run `run/dck-rebuild.sh` or `run/dck-rebuild-tinet.sh` to build the image depending on if we are inside or outside of TI network respectively
+  - they each use a different Dockerfile
 - We can run `run/dck-run` to run the image
 - Find the demo endpoint at `http://localhost:8080/spring-eda-src/api/demo`
-- This used to work inside VPN but currently made to work outside due to some other issues [CAVEAT]
 
 #### Database connection for docker containers
 
