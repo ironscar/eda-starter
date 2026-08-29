@@ -32,30 +32,40 @@ To test all the dynamic scenarios in each of the setup scenarios
 - Basic event passing from A to B
 - Test consumers pulling one event at a time
 - Test consumers pulling multiple events at a time
+- Test with only SNS
+- Test with SNS + SQS
 
 ### Scenario B
 
 - Duplicate and out-of-order events passed from A to B to test idempotency and ordered executions
 - Test consumers pulling one event at a time
 - Test consumers pulling multiple events at a time
+- Test with only SNS
+- Test with SNS + SQS
 
 ### Scenario C
 
 - Producer starts sending a large number of events with consumers processing them at normal speed
 - Test consumers pulling one event at a time
 - Test consumers pulling multiple events at a time
+- Test with only SNS
+- Test with SNS + SQS
 
 ### Scenario D
 
 - Producer starts sending a large number of events with consumers processing them at slower speed (add a Thread.sleep() in consumer) to test backpressure if any
 - Test consumers pulling one event at a time
 - Test consumers pulling multiple events at a time
+- Test with only SNS
+- Test with SNS + SQS
 
 ### Scenario E
 
 - Producer sends event which will fail the first 2 times to test retries, exponential backoffs and jitter if required
 - Test consumers pulling one event at a time (the failure event can be somewhere in the middle)
 - Test consumers pulling multiple events at a time
+- Test with only SNS
+- Test with SNS + SQS
 
 ### Scenario F
 
@@ -64,3 +74,10 @@ To test all the dynamic scenarios in each of the setup scenarios
 - Test consumers pulling multiple events at a time
 - Test what happens if all consumers in one consumer group are down while others are up
 - Test what happens if all consumers in all consumer groups are down
+- Test with only SNS
+- Test with SNS + SQS
+
+### Scenario G
+
+- How to simulate what happens when you have multi-region queues
+- What happens when SQS/SNS goes down in one region

@@ -26,4 +26,5 @@ This project is for looking into event-driven architectures and patterns primari
 
 ## Next steps
 
-- Setup parent helm chart to control replicas of producers and consumers while being able to connect to SQS/SNS
+- Connect apps to SQS/SNS and make sure they stay connected when apps are on Kubernetes
+- Setup parent helm chart to control replicas of producers and consumers
