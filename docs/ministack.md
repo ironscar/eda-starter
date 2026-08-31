@@ -25,6 +25,7 @@
 - To run a ministack container: `docker run -d -p 4566:4566 --network kdnet --name ministack ministackorg/ministack`
   - running the apps directly on host seems to have connectivity issues
   - so we put this on the same network as the other containers so that they can talk via their container service names
+  - this requires changes to be done to docker image to test, so keep the build images marked as `<none>` to speed things along after the first build
 - This automatically makes the SNS and SQS endpoint available at the specified port
 - Add the following environment variables for local testing
   - `AWS_ACCESS_KEY_ID=test`, `AWS_SECRET_ACCESS_KEY=test`, `AWS_DEFAULT_REGION=us-east-1`
@@ -40,3 +41,4 @@
     - replace SUBSCRIPTION_ARN recieved above
 - Now, if we hit the createTask endpoint on producer, it publishes a message to the consumer as well
   - we can rebuild the apps and unless the endpoint path changes, the subscription remains valid
+  - Figure out how to keep the topics and subscriptions for SNS across container restarts [CHECK]
