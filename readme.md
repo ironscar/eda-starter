@@ -17,6 +17,7 @@ This project is for looking into event-driven architectures and patterns primari
     - `docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine` (Postgres DB)
     - `docker pull artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21` (Maven Build)
     - `docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine` (Java Run)
+    - `docker pull ministackorg/ministack` (Ministack for local AWS)
   - `docker network create kdnet`: create a docker network so that the containers can communicate directly to each other
   - `docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine`: creates a Postgres container
   - `cd workloads/spring-eda-src && sh run/dck-rebuild.sh && sh run/dck-run.sh && cd ../..`: builds and runs the Spring EDA source container (this is for outside TI network, inside TI network use `dck-rebuild-tinet.sh`)
