@@ -10,17 +10,17 @@
     </resultMap>
 
     <select id="findAll" resultMap="TaskMap">
-        SELECT id, title, CASE WHEN completed='Y' THEN 1 ELSE 0 END AS completed FROM edatgt.tasks
+        SELECT id, title, CASE WHEN completed='Y' THEN 1 ELSE 0 END AS completed FROM edasrc.tasks
         ORDER BY id
         LIMIT #{limit}
     </select>
 
     <select id="insert" resultMap="TaskMap">
-        INSERT INTO edatgt.tasks (title, completed) VALUES (#{title}, 'N') RETURNING *
+        INSERT INTO edasrc.tasks (title, completed) VALUES (#{title}, 'N') RETURNING *
     </select>
 
     <select id="update" resultMap="TaskMap">
-        UPDATE edatgt.tasks
+        UPDATE edasrc.tasks
         SET 
             title = #{task.title}, 
             completed = <choose>
@@ -32,7 +32,7 @@
     </select>
 
     <delete id="delete">
-        DELETE FROM edatgt.tasks WHERE id = #{id}
+        DELETE FROM edasrc.tasks WHERE id = #{id}
     </delete>
 
 </mapper>

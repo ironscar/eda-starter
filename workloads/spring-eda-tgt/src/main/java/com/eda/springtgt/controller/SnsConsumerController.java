@@ -2,16 +2,19 @@ package com.eda.springtgt.controller;
 
 import io.awspring.cloud.sns.annotation.endpoint.NotificationMessageMapping;
 import io.awspring.cloud.sns.annotation.endpoint.NotificationSubscriptionMapping;
+import io.awspring.cloud.sns.annotation.handlers.NotificationMessage;
 import io.awspring.cloud.sns.annotation.handlers.NotificationSubject;
 import io.awspring.cloud.sns.handlers.NotificationStatus;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import com.eda.springtgt.domain.Task;
 
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@RestController
+@Controller
 @RequestMapping("/sns")
 public class SnsConsumerController {
 
@@ -28,12 +31,12 @@ public class SnsConsumerController {
     /**
      * Handle incoming notification messages from SNS
      * 
-     * @param rawMessage the raw message received from SNS
+     * @param message the event payload received from SNS
      * @param subject the subject of the notification message (event type here)
      */
     @NotificationMessageMapping
-    public void handleMessage(String rawMessage, @NotificationSubject String subject) {
-        log.info("Notification received from SNS: {} with subject {}", rawMessage, subject);
+    public void handleMessage(@NotificationMessage Task message, @NotificationSubject String subject) {
+        log.info("Notification received from SNS: {} with subject {}", message, subject);
     }
     
 }
