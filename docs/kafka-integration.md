@@ -2,7 +2,11 @@
 
 ## Kafka setup
 
-- Run the kafka container as [TODO]
+- Run the kafka container as single broker [TODO]
+- Run the kafka container as multiple brokers with compose [TODO]
+- Create Kafka topic [TODO]
+- Connect all over docker network [TODO]
+- Connect all over Kubernetes managed by Helm [TODO]
 
 ## Producer setup
 
