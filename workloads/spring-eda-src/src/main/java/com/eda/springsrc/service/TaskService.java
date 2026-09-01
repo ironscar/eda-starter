@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.eda.springsrc.domain.Task;
+import com.eda.springsrc.domain.TaskEvent;
 import com.eda.springsrc.repository.TaskRepository;
 
 import lombok.extern.slf4j.Slf4j;
@@ -17,10 +18,12 @@ import lombok.extern.slf4j.Slf4j;
 public class TaskService {
 
     private final TaskRepository taskRepository;
+    private final ProducerService producerService;
 
     @Autowired
-    public TaskService(TaskRepository taskRepository) {
+    public TaskService(TaskRepository taskRepository, ProducerService producerService) {
         this.taskRepository = taskRepository;
+        this.producerService = producerService;
     }
 
     public List<Task> getTasks(Integer limit) {
@@ -28,7 +31,9 @@ public class TaskService {
     }
 
     public Task createTask(Task task) {
-        return taskRepository.insert(task.getTitle());
+        Task t = taskRepository.insert(task.getTitle());
+        producerService.sendTask(new TaskEvent(t, "TASK_CREATE"));
+        return t;
     }
 
     public Task updateTask(int id, Task task) {
@@ -39,6 +44,7 @@ public class TaskService {
         if (t == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found");
         }
+        producerService.sendTask(new TaskEvent(t, "TASK_UPDATE"));
         return t;
     }
 
@@ -47,6 +53,7 @@ public class TaskService {
         if (deletedCount == 0) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found");
         }
+        producerService.sendTask(TaskEvent.builder().id(id).eventType("TASK_DELETE").build());
     }
 
 }

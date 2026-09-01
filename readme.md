@@ -36,3 +36,4 @@ This project is for looking into event-driven architectures and patterns
 - Setup parent helm chart to control replicas of producers and consumers [TODO]
 - Make sure Kafka stays connected when apps are on Kubernetes [TODO]
   - try using localhost, else ingress IP, else host.rancher-desktop.internal [CHECK]
+- Scale Kafka to actually use multiple brokers [TODO]
