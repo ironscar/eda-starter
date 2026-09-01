@@ -1,6 +1,12 @@
-# TI AWS EDA Starter
+# TI EDA Starter
 
-This project is for looking into event-driven architectures and patterns primarily in AWS environments with SQS and SNS.
+This project is for looking into event-driven architectures and patterns
+
+## Main Branches
+
+- `master`: Base branch with producer and consumer Spring Boot apps
+- `kafka-starter`: Kafka integration with Spring Boot apps
+- `sns-starter`: SNS integration with Spring Boot apps
 
 ## Main Folders
 
@@ -17,7 +23,6 @@ This project is for looking into event-driven architectures and patterns primari
     - `docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine` (Postgres DB)
     - `docker pull artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21` (Maven Build)
     - `docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine` (Java Run)
-    - `docker pull ministackorg/ministack` (Ministack for local AWS)
   - `docker network create kdnet`: create a docker network so that the containers can communicate directly to each other
   - `docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine`: creates a Postgres container
   - `cd workloads/spring-eda-src && sh run/dck-rebuild.sh && sh run/dck-run.sh && cd ../..`: builds and runs the Spring EDA source container (this is for outside TI network, inside TI network use `dck-rebuild-tinet.sh`)
@@ -27,5 +32,7 @@ This project is for looking into event-driven architectures and patterns primari
 
 ## Next steps
 
-- Connect apps to SQS/SNS and make sure they stay connected when apps are on Kubernetes
-- Setup parent helm chart to control replicas of producers and consumers
+- Integrate Kafka with current apps [NOW]
+- Setup parent helm chart to control replicas of producers and consumers [TODO]
+- Make sure Kafka stays connected when apps are on Kubernetes [TODO]
+  - try using localhost, else ingress IP, else host.rancher-desktop.internal [CHECK]

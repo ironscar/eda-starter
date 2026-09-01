@@ -1,15 +1,6 @@
 spring:
   application:
     name: spring-eda-tgt
-  cloud:
-    aws:
-      region:
-        static: us-east-1
-      credentials:
-        access-key: test # needs to be passed as secret
-        secret-key: test # needs to be passed as secret
-      sns:
-        endpoint: http://ministack:4566                           # for docker run
   datasource:
     # url: jdbc:postgresql://localhost:5432/postgres                # for host run
     url: jdbc:postgresql://pgdb1:5432/postgres                    # for docker run

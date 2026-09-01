@@ -1,3 +1,5 @@
 repository/*/*.tar
 workloads/*/target
 ministack_data
+helm-deployments/*/*.tgz
+helm-deployments/*/*/charts/*.tgz
