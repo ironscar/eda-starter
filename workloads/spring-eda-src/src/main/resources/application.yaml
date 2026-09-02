@@ -2,17 +2,17 @@ spring:
   application:
     name: spring-eda-src
   datasource:
-    # url: jdbc:postgresql://localhost:5432/postgres                # for host run
-    url: jdbc:postgresql://pgdb1:5432/postgres                      # for docker run
+    url: jdbc:postgresql://localhost:5432/postgres                # for host run
+    # url: jdbc:postgresql://pgdb1:5432/postgres                      # for docker run
     # url: jdbc:postgresql://pgdb1-external-service:5432/postgres   # for k8s run
     username: postgres
     password: postgrespass
     driver-class-name: org.postgresql.Driver
   kafka:
-    bootstrap-servers: localhost:9094,localhost:9095,localhost:9096 # for host run
+    bootstrap-servers: localhost:9092                               # for host run
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.apache.kafka.common.serialization.JsonSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
 mybatis:
   mapper-locations: classpath:mappers/*.xml

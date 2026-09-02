@@ -22,7 +22,7 @@ public class ConsumerService {
         this.taskService = taskService;
     }
 
-    @KafkaListener(topics = "TASK_TOPIC", groupId = "spring-task-group")
+    @KafkaListener(topics = "TASK-TOPIC", groupId = "spring-task-group")
     public void consumeTask(ConsumerRecord<String, TaskEvent> consumerRecord) {
         log.info("Received task on consumer: key={}, value={}, offset={}, partition={}", consumerRecord.key(), consumerRecord.value(), consumerRecord.offset(), consumerRecord.partition());
 

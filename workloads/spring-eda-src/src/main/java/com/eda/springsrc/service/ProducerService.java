@@ -19,7 +19,7 @@ public class ProducerService {
 
     public void sendTask(TaskEvent taskEvent) {
         log.info("Sending task from producer: {}", taskEvent);
-        kafkaTemplate.send("TASK_TOPIC", taskEvent.getId().toString(), taskEvent)
+        kafkaTemplate.send("TASK-TOPIC", taskEvent.getId().toString(), taskEvent)
             .whenComplete((result, ex) -> {
                 if (ex == null) {
                     log.info("Task sent to offset: {}", result.getRecordMetadata().offset());
