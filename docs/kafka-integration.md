@@ -12,14 +12,21 @@
   - `KAFKA_CFG_CONTROLLER_LISTENER_NAMES` specifies the name of the listener that handles controller traffic 
   - `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` specifies if data is encrypted or not across what channels
   - Now to manage topics, we can login to the container using `docker exec -it kafka /bin/bash`
-    - we can list topics using `kafka-topics.sh --bootstrap-server localhost:9094 --list`
-    - we can create a topic using `kafka-topics.sh --bootstrap-server localhost:9094 --create --topic TASK-TOPIC`
-    - we can delete topics using `kafka-topics.sh --bootstrap-server localhost:9094 --delete --topic TASK_TOPIC`
-- Connect dockerized apps to kafka over docker network [NOW]
-  - creating a new topic in kafka container ough to use `localhost:9094` as specified by `EXTERNAL` in advertized listeners
+    - we can list topics using `kafka-topics.sh --bootstrap-server localhost:9092 --list`
+    - we can create a topic using `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC`
+    - we can delete topics using `kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic TASK_TOPIC`
+- Connect dockerized apps to kafka over docker network [DONE]
+  - creating a new topic in kafka container ought to use `localhost:9092`
   - host apps ought to use `localhost:9094` as specified by `EXTERNAL` in advertized listeners
   - dockerized apps ought to use `kafka:9092` as specified by `PLAINTEXT` in advertized listeners
-- Run the kafka container as multiple brokers with compose [TODO]
+- Run the kafka container as multiple brokers with compose [DONE]
+  - create the kafka cluster using `docker compose -f kafka-deployment.yml up -d`
+  - create the topic by logging into one container and running below command
+    - `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC --partitions 3 --replication-factor 3`
+    - this automatically replicates it across all 3 containers
+  - host apps use `localhost:9094,localhost:9095,localhost:9096` for its bootstrap servers
+  - dockerized apps use `kafka-0:9092,kafka-1:9092,kafka-2:9092` for its bootstrap servers
+  - we can start/stop all the kafka containers using `docker compose -f kafka-deployment.yml start` and `docker compose -f kafka-deployment.yml stop` respectively
 - Connect all over Kubernetes managed by Helm [TODO]
   - manage external services in parent chart and not per-app chart
 
