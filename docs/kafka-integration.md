@@ -15,48 +15,16 @@
     - we can list topics using `kafka-topics.sh --bootstrap-server localhost:9092 --list`
     - we can create a topic using `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC`
     - we can delete topics using `kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic TASK_TOPIC`
+  - We can remove this singular container as we will create a 3-node cluster next
 
-- Connect dockerized apps to kafka over docker network
-  - creating a new topic in kafka container ought to use `localhost:9092`
-  - host apps ought to use `localhost:9094` as specified by `EXTERNAL_HOST` in advertized listeners
-  - dockerized apps ought to use `kafka:9092` as specified by `PLAINTEXT` in advertized listeners
-
-- Run the kafka container as multiple brokers with compose
+- Run the kafka cluster as multiple brokers with docker compose
   - create the kafka cluster using `docker compose -f dck-deployments/kafka-deployment.yml up -d`
   - create the topic by logging into one container and running below command
     - `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC --partitions 3 --replication-factor 3`
     - this automatically replicates it across all 3 containers
-  - host apps use `localhost:9094,localhost:9095,localhost:9096` for its bootstrap servers
-  - dockerized apps use `kafka-0:9092,kafka-1:9092,kafka-2:9092` for its bootstrap servers
   - we can start/stop all the kafka containers using `docker compose -f dck-deployments/kafka-deployment.yml start` and `docker compose -f dck-deployments/kafka-deployment.yml stop` respectively
 
-- Connect all over Kubernetes managed by Helm
-  - run `kubectl apply -f k8s-deployments/create-ext-svcs.yaml` to create an external service to connect to Postgres and Kafka from within the cluster
-  - run `sh run/cluster-load.sh` from root of each of the apps repos
-  - then install both charts into cluster using helm
-  - finally, we need to configure a new set of `EXTERNAL_K8S` listeners which will use `host.rancher-desktop.internal` as host to connect to cluster while using a new set of ports
-
-## Producer setup
-
-- Add maven dependency `spring-boot-starter-kafka`
-  - also need to add `jackson-databind` as otherwise it fails to push to topic
-- Configure Kafka properties
-  - here we also configure serializers for the event, where the industry-standard for polyglot services is Kafka Avro for value and string for key
-  - for now we have only used String and Json for simpler setup
-- Then we setup a DTO object called `TaskEvent` and write the event-sending code in `ProducerService` which is then integrated into `TaskService` on producer
-- Push to Kafka topic succeeds after this
-
-## Consumer setup
-
-- Add maven dependency `spring-boot-starter-kafka`
-  - also need to add `jackson-databind` as otherwise it fails to create listener without this
-- Configure Kafka properties
-  - here we also configure deserializers for the event, where the industry-standard for polyglot services is Kafka Avro for value and string for key
-  - for now we have only used String and Json for simpler setup
-- Then we setup a DTO object called `TaskEvent` and write the consuming code in `ConsumerService` which then calls methods on `TaskService` on consumer
-- We have to configure what are trusted sources and mappings for the deserializers in properties
-  - the trusted sources are required to let Spring know its safe to deserialize the specific class
-  - because the DTO classes are different in source and target, we also need to mention a type mapping
+- The app-specific configurations are covered in their respective `workloads/*/readme.md`
 
 ## Best Practices
 

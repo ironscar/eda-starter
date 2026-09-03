@@ -14,27 +14,79 @@ This project is for looking into event-driven architectures and patterns
 - `workloads/spring-eda-src`: The Spring microservice that acts as the source for the events
 - `workloads/spring-eda-tgt`: The Spring microservice that acts as the target for the events
 - `repository`: Meant to contain the TAR files of the docker images to load into Rancher if required to simulate in a Kubernetes environment
-- `helm-deployments`: All the helm charts to control overall deployment
+- `helm-deployments`: All the helm charts to control overall deployment (both subcharts as well as parent chart `eda-stack`)
+- `dck-deployments`: Includes the docker compose file for deploying a 3-node Kafka cluster
+- `k8s-deployments`: Includes the ingress resource manifest for this entire setup
 
 ## Getting started
 
-- Login to WSL distribution
-- First time:
-  - Pull required images in TI network
-    - `docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine` (Postgres DB)
-    - `docker pull artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21` (Maven Build)
-    - `docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine` (Java Run)
-    - `docker pull artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4` (Kafka)
-  - `docker network create kdnet`: create a docker network so that the containers can communicate directly to each other
-  - `docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine`: creates a Postgres container
-  - `docker compose -f kafka-deployment.yml up -d`: create a Kafka cluster (follow `docs/kafka-integration.md` for creating topics)
-  - `cd workloads/spring-eda-src && sh run/dck-rebuild.sh && sh run/dck-run.sh && cd ../..`: builds and runs the Spring EDA source container (this is for outside TI network, inside TI network use `dck-rebuild-tinet.sh`)
-  - `cd workloads/spring-eda-tgt && sh run/dck-rebuild.sh && sh run/dck-run.sh && cd ../..`: builds and runs the Spring EDA target container (this is for outside TI network, inside TI network use `dck-rebuild-tinet.sh`)
-- Start from existing:
-  - `docker compose -f kafka-deployment.yml start`: starts all kafka containers if not already running
-  - `docker start pgdb1 sbs sbt`: starts all containers if not already running
-- Find the demo endpoints at `http://localhost:8081/spring-eda-src/api/demo` and `http://localhost:8082/spring-eda-tgt/api/demo`
+### First time setup
 
-## Next steps
+```bash
+# Pull all images
+docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
+docker pull artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21
+docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine
+docker pull artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
 
-- Setup parent helm chart to control producer and consumer subcharts, as well as creating the external service
+# Create static docker resources
+docker network create kdnet
+docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
+docker compose -f dck-deployments/kafka-deployment.yml up -d
+
+# Create kubernetes resources
+kubectl apply -f k8s-deployments/ingress.yaml
+
+# Create dynamic docker resources (to be repeated whenever there are code changes in apps)
+cd workloads/spring-eda-src
+sh run/dck-rebuild-tinet.sh
+sh run/cluster-load.sh
+cd ../spring-eda-tgt
+sh run/dck-rebuild-tinet.sh
+sh run/cluster-load.sh
+
+# Install helm chart for eda-stack-chart (to be done once cluster loads are done)
+cd ../../helm-deployments/eda-stack
+helm dependency build eda-stack-chart
+helm package eda-stack-chart
+helm install eda-stack eda-stack-chart-0.1.0.tgz
+```
+
+### Start from existing
+
+```bash
+# Start static docker containers if not already running
+docker compose -f dck-deployments/kafka-deployment.yml start
+docker start pgdb1
+
+# Install helm parent chart (if not already running on cluster)
+helm install eda-stack eda-stack-chart-0.1.0.tgz
+
+```
+
+### Access application
+
+- Find the demo endpoints at 
+  - Host/Docker: `http://localhost:8081/spring-eda-src/api/demo` and `http://localhost:8082/spring-eda-tgt/api/demo` 
+  - Kubernetes: `http://localhost:8080/spring-eda-src/api/demo` and `http://localhost:8080/spring-eda-tgt/api/demo`
+
+### Quick configuration
+
+- We can use the parent Helm chart `eda-stack` to quickly configure things like replica counts for the producer and consumer apps
+  - these are currently set to 1 at `helm-deployments/eda-stack/eda-stack-chart/values.yaml` and can be updated as required by the scenarios
+- Then we can just run `helm upgrade eda-stack -f helm-deployments/eda-stack/eda-stack-chart-0.1.0.tgz` to update the resources on cluster
+- For code-level changes, start from `Create dynamic docker resources` section above in `First Time Setup`
+
+### Teardown
+
+```bash
+# optional as otherwise helm will keep running this
+helm uninstall eda-stack
+
+# stop static docker resources
+docker stop pgdb1
+docker compose -f dck-deployments/kafka-deployment.yml stop
+
+# optional if want to get rid of entire setup
+kubectl delete ingress my-eda-ingress
+```
