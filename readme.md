@@ -37,5 +37,4 @@ This project is for looking into event-driven architectures and patterns
 
 ## Next steps
 
-- Make sure Kafka stays connected when apps are on Kubernetes [TODO]
-- Setup parent helm chart to control replicas of producers and consumers, as well as handle the shared services like external services for kafka and postgres [TODO]
+- Setup parent helm chart to control replicas of producers and consumers, as well as creating the external service

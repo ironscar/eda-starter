@@ -3,7 +3,7 @@
 ## Kafka setup
 
 - Run the kafka container as single broker with host app connections
-  - `docker run -d --network kdnet --name kafka -p 9094:9094 -e KAFKA_CFG_NODE_ID=0 -e KAFKA_CFG_PROCESS_ROLES=controller,broker -e KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094 -e KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094 -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093 -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4`
+  - `docker run -d --network kdnet --name kafka -p 9094:9094 -e KAFKA_CFG_NODE_ID=0 -e KAFKA_CFG_PROCESS_ROLES=controller,broker -e KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL_HOST://:9094 -e KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL_HOST://localhost:9094 -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093 -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL_HOST:PLAINTEXT artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4`
   - `KAFKA_CFG_NODE_ID` specifies the unique id of each node in a Kafka cluster
   - `KAFKA_CFG_PROCESS_ROLES` specifies the container to run in dual-role, both as broker and controller
   - `KAFKA_CFG_LISTENERS` specifies regular traffic is on port 9092 and controller voting traffic is on 9093
@@ -18,7 +18,7 @@
 
 - Connect dockerized apps to kafka over docker network
   - creating a new topic in kafka container ought to use `localhost:9092`
-  - host apps ought to use `localhost:9094` as specified by `EXTERNAL` in advertized listeners
+  - host apps ought to use `localhost:9094` as specified by `EXTERNAL_HOST` in advertized listeners
   - dockerized apps ought to use `kafka:9092` as specified by `PLAINTEXT` in advertized listeners
 
 - Run the kafka container as multiple brokers with compose
@@ -31,10 +31,10 @@
   - we can start/stop all the kafka containers using `docker compose -f dck-deployments/kafka-deployment.yml start` and `docker compose -f dck-deployments/kafka-deployment.yml stop` respectively
 
 - Connect all over Kubernetes managed by Helm
-  - run `kubectl apply -f k8s-deployments/create-ext-svcs.yaml` to create external services for Postgres and Kafka containers
+  - run `kubectl apply -f k8s-deployments/create-ext-svcs.yaml` to create an external service to connect to Postgres and Kafka from within the cluster
   - run `sh run/cluster-load.sh` from root of each of the apps repos
   - then install both charts into cluster using helm
-  - Currently not able to connect using external service [DEBUG]
+  - finally, we need to configure a new set of `EXTERNAL_K8S` listeners which will use `host.rancher-desktop.internal` as host to connect to cluster while using a new set of ports
 
 ## Producer setup
 
