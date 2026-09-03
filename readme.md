@@ -37,4 +37,4 @@ This project is for looking into event-driven architectures and patterns
 
 ## Next steps
 
-- Setup parent helm chart to control replicas of producers and consumers, as well as creating the external service
+- Setup parent helm chart to control producer and consumer subcharts, as well as creating the external service
