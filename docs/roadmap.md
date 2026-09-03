@@ -64,4 +64,23 @@ To test all the dynamic scenarios in each of the setup scenarios
 - Test consumers pulling multiple events at a time
 - Test what happens if all consumers in one consumer group are down while others are up
 - Test what happens if all consumers in all consumer groups are down
-- Test what happens when Kafka is down
+- Test what happens when one or more Kafka brokers are down
+
+---
+
+## Completion Matrix
+
+Specifies how much of each scenario has been completed (number in bracket specifies how many bullets done)
+
+
+|             |  Scenario 1   |   Scenario 2    |   Scenario 3    |
+|-------------|---------------|-----------------|-----------------|
+| Scenario A  |     Y(2)      |                 |                 |
+| Scenario B  |               |                 |                 |
+| Scenario C  |               |                 |                 |
+| Scenario D  |               |                 |                 |
+| Scenario E  |               |                 |                 |
+| Scenario F  |               |                 |                 |
+|
+
+---
