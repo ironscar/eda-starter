@@ -16,4 +16,6 @@ select * from (
 	select 'task 5', 'N'
 );
 
+delete from edatgt.tasks where id > 5;
+
 select* from edatgt.tasks order by id asc;

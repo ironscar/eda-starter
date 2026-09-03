@@ -16,4 +16,6 @@ select * from (
 	select 'task 5', 'N'
 );
 
+delete from edasrc.tasks where id > 5;
+
 select* from edasrc.tasks order by id asc;
