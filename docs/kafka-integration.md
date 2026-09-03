@@ -2,7 +2,7 @@
 
 ## Kafka setup
 
-- Run the kafka container as single broker with host app connections [DONE]
+- Run the kafka container as single broker with host app connections
   - `docker run -d --network kdnet --name kafka -p 9094:9094 -e KAFKA_CFG_NODE_ID=0 -e KAFKA_CFG_PROCESS_ROLES=controller,broker -e KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094 -e KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094 -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093 -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4`
   - `KAFKA_CFG_NODE_ID` specifies the unique id of each node in a Kafka cluster
   - `KAFKA_CFG_PROCESS_ROLES` specifies the container to run in dual-role, both as broker and controller
@@ -15,20 +15,26 @@
     - we can list topics using `kafka-topics.sh --bootstrap-server localhost:9092 --list`
     - we can create a topic using `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC`
     - we can delete topics using `kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic TASK_TOPIC`
-- Connect dockerized apps to kafka over docker network [DONE]
+
+- Connect dockerized apps to kafka over docker network
   - creating a new topic in kafka container ought to use `localhost:9092`
   - host apps ought to use `localhost:9094` as specified by `EXTERNAL` in advertized listeners
   - dockerized apps ought to use `kafka:9092` as specified by `PLAINTEXT` in advertized listeners
-- Run the kafka container as multiple brokers with compose [DONE]
-  - create the kafka cluster using `docker compose -f kafka-deployment.yml up -d`
+
+- Run the kafka container as multiple brokers with compose
+  - create the kafka cluster using `docker compose -f dck-deployments/kafka-deployment.yml up -d`
   - create the topic by logging into one container and running below command
     - `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC --partitions 3 --replication-factor 3`
     - this automatically replicates it across all 3 containers
   - host apps use `localhost:9094,localhost:9095,localhost:9096` for its bootstrap servers
   - dockerized apps use `kafka-0:9092,kafka-1:9092,kafka-2:9092` for its bootstrap servers
-  - we can start/stop all the kafka containers using `docker compose -f kafka-deployment.yml start` and `docker compose -f kafka-deployment.yml stop` respectively
-- Connect all over Kubernetes managed by Helm [TODO]
-  - manage external services in parent chart and not per-app chart
+  - we can start/stop all the kafka containers using `docker compose -f dck-deployments/kafka-deployment.yml start` and `docker compose -f dck-deployments/kafka-deployment.yml stop` respectively
+
+- Connect all over Kubernetes managed by Helm
+  - run `kubectl apply -f k8s-deployments/create-ext-svcs.yaml` to create external services for Postgres and Kafka containers
+  - run `sh run/cluster-load.sh` from root of each of the apps repos
+  - then install both charts into cluster using helm
+  - Currently not able to connect using external service [DEBUG]
 
 ## Producer setup
 
