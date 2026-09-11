@@ -1,5 +1,12 @@
 # Event Mesh Retry Mechanism Comparisons
 
+- Scores are relative importance weights based on engineering experience, not derived from measured system requirements. 
+- Each pro and con is weighted by its perceived impact on system reliability first, operational complexity second, and backoff precision third — in that order of importance. 
+- A higher-reliability failure mode (e.g. event loss on pod crash) is weighted more heavily than an operational concern (e.g. extra topics or scheduler components), which in turn outweighs timing inaccuracy in retry backoff. 
+- Scores should be read as a ranked summary of these judgments, not as a precise measurement.
+
+---
+
 ## OPT1: In-App per-event retry
 
 - For the first time an event is processed, retryCount=0
@@ -92,6 +99,7 @@ total = -1
   - we can also make the API such that it takes multiple events at a time to improve bulk processing but it also involves loading each instance with more retry work
 - processing_flag avoids multiple instances accidentally processing the same event because the instance from previous run took too long to finish the retry task and the scheduler in the next run thought that its still to be retried
 - the cronjob should call an API on the notification service rather than actually hitting the DB itself to maintain DB-per-service isolation
+- The DB has all entries including entries which have been retried thrice and we can isolate those records directly from there instead of having to specifically publish to a dedicated Dead-Letter Queue
 
 ### Pros
 
@@ -125,6 +133,7 @@ total = -1.6
 - constantTimePeriod can be 2 minutes
 - retryLimit can be 3
 - we do the delay before we push into retry queue so that once we start consuming from retry topic, the entire topic is not paused due to the current offset item not being ready to process as items behind it may have smaller delay but still have to wait as there is only one retry queue
+- The DB has all entries including entries which have been retried thrice and we can isolate those records directly from there instead of having to specifically publish to a dedicated Dead-Letter Queue
 
 ### Pros
 
@@ -149,8 +158,12 @@ total = -1.9
 
 - Do pretty much the same thing as unified cron-scheduler retry
 - Have one retry topic for each consumer group for a particular main topic
-- What changes is that instead of calling the API, the scheduler publishes the events into the retry topic and we don't deal with the processing_flag anymore
+- What changes is that instead of calling the API to process event, the scheduler publishes the events into the retry topic and we don't deal with the processing_flag anymore
+  - the API that fetches the initial data should use a update returning * where it updates enqueued = 1 when enqueued = 0 so that the next scheduler doesn't insert it again unless its enqueued = 0
+  - the app will update/insert it with enqueued = 0
 - All events are acknowledged regardless of if event actually passed or failed
+
+(*) Basically (Kafka Streams + Punctuator) works like this
 
 ### Notes
 
@@ -158,6 +171,7 @@ total = -1.9
 - constantTimePeriod can be 2 minutes
 - retryLimit can be 3
 - jobFreqPeriod can be 5 minutes
+- The DB has all entries including entries which have been retried thrice and we can isolate those records directly from there instead of having to specifically publish to a dedicated Dead-Letter Queue
 
 ### Pros
 
@@ -187,12 +201,15 @@ total = -1.8
   - time delay = (2^retryCount)*constantTimePeriod
 - All events are acknowledged regardless of if event actually passed or failed
 
+(*) Basically Spring Kafka `@RetryableTopic` implements this functionality
+
 ### Notes
 
 - the immediate retry is meant to take care of transient failures so that the actual delayed retries can be for the non-transient ones
 - retryLimit can be 3
 - here we don't have to care about delay as each retry topic has a constant delay factor so events are guaranteed to be in order for processing required
 - the listener pause is to control backpressure so that listener doesn't get called every time a new event gets added to queue and actually pauses till the current one is processed - this is called pause and resume pattern
+- The DB has all entries including entries which have been retried thrice and we can isolate those records directly from there instead of having to specifically publish to a dedicated Dead-Letter Queue
 
 ### Pros
 
@@ -209,5 +226,24 @@ total = 2.5
 total = -1.5
 
 ### Final Score = 1
+
+---
+
+## OPT6: Temporal
+
+- Externalizes retry, backoff, and DLQ entirely from business logic
+- Workers execute tasks; the workflow engine owns retry policy
+
+### Notes
+
+### Pros
+
+### Cons
+
+- larger learning curve (-0.5)
+
+total = -0.5
+
+### Final Score = ???
 
 ---
