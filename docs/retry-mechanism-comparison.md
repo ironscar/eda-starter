@@ -231,19 +231,46 @@ total = -1.5
 
 ## OPT6: Temporal
 
-- Externalizes retry, backoff, and DLQ entirely from business logic
-- Workers execute tasks; the workflow engine owns retry policy
+- A temporal workflow would be started whenever a new event shows up on notifications queue
+- It will have multiple parallel tasks for each notification to run
+- If any of them fail, Temporal will automatically set them up for retry by using an internal queue after the exponentialBackoff delay
 
 ### Notes
 
+- Has a lot of features out-of-the-box but just for localized retries it is overkill
+- We would still need Kafka for the overall Event Mesh so Temporal would be additional infrastructure just for retries on each localized service
+
 ### Pros
+
+- Externalizes sleeping, timeouts, retry, backoff, step progress savepoints etc thereby reducing code logic (+1)
+- retry events are spread across all instances (+2)
+- retry processing is pull-based and not all-at-once like an API which eases load (+0.5)
+
+total = +3.5
 
 ### Cons
 
 - larger learning curve (-0.5)
+- new infrastructure to setup (-1.5)
+- events aren't retried as accurately in terms of backoff as its dependent upon how many items before it in retry queue but all events in order so less effect (-0.5)
 
-total = -0.5
+total = -2.5
 
-### Final Score = ???
+### Final Score = 1
 
 ---
+
+## Conflict Resolution
+
+- OPT5 and OPT6 both ranked the same
+- OPT5 uses just Kafka and includes more code
+- OPT 6 uses Temporal as well and reduces the amount of code written but requires additional infrastructure maintenance
+- Since they both rank the same, the one with fewer system components ought to be the winner as that reduces the blast radius
+  - code is written once but maintenance is always there
+- All of this is finally only for retries and timeouts
+  - if we had complex state management logic across services, we would probably also require similar operational complexity as Temporal
+  - maintenance might have been harder since its not as battle-tested as Temporal and the lower code complexity of Temporal would prove to be advantageous
+
+`Therefore, final winner here = OPT5 (Spring Kafka @RetryableTopic)`
+
+--
