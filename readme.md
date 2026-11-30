@@ -60,7 +60,7 @@ docker compose -f dck-deployments/kafka-deployment.yml start
 docker start pgdb1
 
 # Install helm parent chart (if not already running on cluster)
-helm install eda-stack eda-stack-chart-0.1.0.tgz
+helm install eda-stack helm-deployments/eda-stack/eda-stack-chart-0.1.0.tgz
 
 ```
 
