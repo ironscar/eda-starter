@@ -24,6 +24,8 @@
     - this automatically replicates it across all 3 containers
   - we can start/stop all the kafka containers using `docker compose -f dck-deployments/kafka-deployment.yml start` and `docker compose -f dck-deployments/kafka-deployment.yml stop` respectively
 
+- We can check current offset of a consumer group for topic with `kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group <group-name>` after logging into the broker container
+
 - The app-specific configurations are covered in their respective `workloads/*/readme.md`
 
 ## Best Practices

@@ -39,9 +39,6 @@ public class KafkaConfig {
 
         // set non-retryable exceptions
         errorHandler.addNotRetryableExceptions(DeserializationException.class);
-        
-        // set commit recovery to true so that offset is committed (message shouldn't be retried even after restart)
-        errorHandler.setCommitRecovered(true);
 
         return errorHandler;
     }

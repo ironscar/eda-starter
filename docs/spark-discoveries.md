@@ -20,7 +20,7 @@
   - `recoverer`: what to do when all retries are exhausted
   - `backoff`: define the `FixedBackoff` or `ExponentialBackoff` (though latter is often not used here as its capped by a maxInterval and not the number of retries)
   - `non-retryable exceptions`: which exceptions to skip retries for altogether
-  - `commitRecovered`: to avoid the queue from getting stuck on this message which is failing consistently, even after a service restarts or a new consumer group joins
+  - `commitRecovered`: to avoid the queue from getting stuck on this message which is failing consistently, even after a service restarts or a new consumer group joins (only matters for `ack-mode: manual-immediate`)
 - If the recoverer throws an exception, then on offsets are committed and message remains there to be reprocessed in next restart (consumer will update its client-side offset and move on)
 - A `ConcurrentKafkaListenerConsumerFactory` is auto-configured by Spring Boot based on the properties in YAML file
   - creating a custom bean of this type doesn't take the properties in YAML so its better to use the default
