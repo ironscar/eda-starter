@@ -3,9 +3,7 @@ package com.eda.springtgt.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.eda.springtgt.domain.Task;
 import com.eda.springtgt.repository.TaskRepository;
@@ -33,7 +31,7 @@ public class TaskService {
     
     public Task updateTask(int id, Task task) {
         if (task == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "request body cannot be null");
+            throw new IllegalArgumentException("Request body cannot be null");
         }
         return taskRepository.update(id, task);
     }
@@ -41,7 +39,7 @@ public class TaskService {
     public void deleteTask(int id) {
         int deletedCount = taskRepository.delete(id);
         if (deletedCount == 0) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found");
+            throw new IllegalArgumentException("Task not found");
         }
     }
     

@@ -1,8 +1,8 @@
 # build stage
-FROM artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21 AS build
+FROM artifactory.itg.ti.com/docker-atbp-local/library/maven_openjdk25_alpine:1.2.0 AS build
 
 # create app directory and go into it
-WORKDIR /app
+WORKDIR /application
 
 # copy settings.xml, pom and cache dependencies until pom changes
 COPY pom.xml ./
@@ -20,7 +20,7 @@ FROM artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine
 WORKDIR /app
 
 # copy built WAR
-COPY --from=build /app/target/*.jar spring-eda-src.jar
+COPY --from=build /application/target/*.jar spring-eda-src.jar
 
 # export port and run app
 EXPOSE 8081

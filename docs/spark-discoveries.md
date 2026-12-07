@@ -1,0 +1,38 @@
+# Spark Discoveries
+
+## GroupId
+
+- Have groupId of the consumer in properties so that it can override all listeners
+- Within the same service ecosystem, all topics should consider this groupId as the consumer group for a specific service
+
+## Ack Modes
+
+- We can have `manual` or `record` ack-modes if we want to control acknowledgement
+- We also need to set the `consumer.enable-auto-commit` property to false in this case
+- For type `record`, it will commit if listener exists successfully and not if it returns an exception
+- Then we can include an argument in the listener method called `Acknowledgement ack` and call `ack.acknowledge()`
+  - there is also an override of this method that takes an integer argument to decide how many items to acknowledge in batch-mode (not relevant for type `record`)
+
+## Listener Error Handler
+
+- This is the only thing so far that actually requires any configuration on the consumer side
+- We define a bean of type `DefaultErrorHandler` and can define the following:
+  - `recoverer`: what to do when all retries are exhausted
+  - `backoff`: define the `FixedBackoff` or `ExponentialBackoff` (though latter is often not used here as its capped by a maxInterval and not the number of retries)
+  - `non-retryable exceptions`: which exceptions to skip retries for altogether
+  - `commitRecovered`: to avoid the queue from getting stuck on this message which is failing consistently, even after a service restarts or a new consumer group joins
+- If the recoverer throws an exception, then on offsets are committed and message remains there to be reprocessed in next restart (consumer will update its client-side offset and move on)
+- A `ConcurrentKafkaListenerConsumerFactory` is auto-configured by Spring Boot based on the properties in YAML file
+  - creating a custom bean of this type doesn't take the properties in YAML so its better to use the default
+  - a `ConsumerFactory` is also auto-configured so we only need to create this one bean
+
+## Error Handling Deserializers
+
+- Define the default deserializer for key and value as `ErrorHandlingDeserializer`
+- Define the corresponding delegate classes for key and value deserialization in `consumer.properties`
+- This will call the error handler if one has been defined whenever the deserialization fails
+- Jackson is fairly permissive so we ought to still validate the actual event structure and value in the listener
+
+## Partition Leader Change
+
+- [TODO]

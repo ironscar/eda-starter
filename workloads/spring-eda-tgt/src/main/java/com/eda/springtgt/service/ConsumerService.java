@@ -4,6 +4,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Service;
 
 import com.eda.springtgt.domain.Task;
@@ -22,12 +23,14 @@ public class ConsumerService {
         this.taskService = taskService;
     }
 
-    @KafkaListener(topics = "TASK-TOPIC", groupId = "spring-task-group")
-    public void consumeTask(ConsumerRecord<String, TaskEvent> consumerRecord) {
-        log.info("Received task on consumer: key={}, value={}, offset={}, partition={}", consumerRecord.key(), consumerRecord.value(), consumerRecord.offset(), consumerRecord.partition());
+    @KafkaListener(topics = "TASK-TOPIC")
+    public void consumeTask(ConsumerRecord<String, TaskEvent> consumerRecord, Acknowledgment ack) {
+        log.info("Received task on consumer: topic={}, key={}, value={}, offset={}, partition={}", 
+            consumerRecord.topic(), consumerRecord.key(), consumerRecord.value(), consumerRecord.offset(), consumerRecord.partition());
 
         TaskEvent taskEvent = consumerRecord.value();
         Task task = taskEvent.getTask();
+
         switch(taskEvent.getEventType()) {
             case "TASK_CREATE":
                 taskService.createTask(task);
@@ -41,6 +44,7 @@ public class ConsumerService {
             default:
                 log.warn("Unknown event type: {}", taskEvent.getEventType());
         }
+        ack.acknowledge();
     }
     
 }

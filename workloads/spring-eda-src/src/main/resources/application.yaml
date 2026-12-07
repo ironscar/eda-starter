@@ -1,6 +1,9 @@
 spring:
   application:
     name: spring-eda-src
+  threads:
+    virtual:
+      enabled: true # enable default virtual threads for the application
   datasource:
     # url: jdbc:postgresql://localhost:5432/postgres                  # for host run
     # url: jdbc:postgresql://pgdb1:5432/postgres                      # for docker run

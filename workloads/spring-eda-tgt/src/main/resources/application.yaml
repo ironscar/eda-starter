@@ -1,6 +1,9 @@
 spring:
   application:
     name: spring-eda-tgt
+  threads:
+    virtual:
+      enabled: true # enable default virtual threads for the application
   datasource:
     # url: jdbc:postgresql://localhost:5432/postgres                  # for host run
     # url: jdbc:postgresql://pgdb1:5432/postgres                      # for docker run
@@ -12,14 +15,19 @@ spring:
     # bootstrap-servers: localhost:9094,localhost:9095,localhost:9096                               # host run  (EXTERNAL_HOST listener)
     # bootstrap-servers: kafka-0:9092,kafka-1:9092,kafka-2:9092                                     # docker run (PLAINTEXT listener)
     bootstrap-servers: my-external-service:9097,my-external-service:9098,my-external-service:9099   # k8s run   (EXTERNAL_K8S listener)
+    listener:
+      ack-mode: manual # specifies that the consumer must manually acknowledge the processing of each message
     consumer:
-      group-id: spring-task-group
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      group-id: spring-task-group # default consumer grop of service to be used by all listeners
+      enable-auto-commit: false # use auto-commit false if ack-mode is manual or record
+      auto-offset-reset: earliest # new group will start from earliest offset
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
         spring.json.trusted.packages: com.eda.springtgt.domain
-        spring.json.type.mapping: "com.eda.springsrc.domain.TaskEvent:com.eda.springtgt.domain.TaskEvent"
+        spring.json.type.mapping: "com.eda.springsrc.domain.TaskEvent:com.eda.springtgt.domain.TaskEvent" # mapping source and target objects if different packages
 
 mybatis:
   mapper-locations: classpath:mappers/*.xml

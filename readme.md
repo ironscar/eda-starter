@@ -25,7 +25,7 @@ This project is for looking into event-driven architectures and patterns
 ```bash
 # Pull all images
 docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
-docker pull artifactory.itg.ti.com/docker-public-local/maven:3.9.11-eclipse-temurin-21
+docker pull artifactory.itg.ti.com/docker-atbp-local/library/maven_openjdk25_alpine:1.2.0
 docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine
 docker pull artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
 
@@ -90,3 +90,5 @@ docker compose -f dck-deployments/kafka-deployment.yml stop
 # optional if want to get rid of entire setup
 kubectl delete ingress my-eda-ingress
 ```
+
+- May also have to delete the build images and the build-stage containers they end up creating
