@@ -32,3 +32,13 @@
 - Define the corresponding delegate classes for key and value deserialization in `consumer.properties`
 - This will call the error handler if one has been defined whenever the deserialization fails
 - Jackson is fairly permissive so we ought to still validate the actual event structure and value in the listener
+
+## Virtual Thread Considerations
+
+- The auto-configured consumer factory uses a `SimpleAsyncTaskExecutor` for the poll threads including the listener and the error handler, which uses virtual threads as long as `threads.virtual.enabled: true` is set
+  - but the internal kafka threads for heartbeat etc are still platform threads
+  - if concurrency of listener is greater than available platform threads, there can be pinning and race conditions
+  - if a custom factory has been created, then it has to be specifically configured to work on virtual threads
+  - virtual threads only help listeners if there is a REST API or DB call in it when the virtual thread can be unmounted during wait
+- If we are using `CompleteableFuture.supplyAsync`, then we need to use an executor for it
+  - we can autowire the auto-configured `TaskExecutor` when `threads.virtual.enabled: true` is set
