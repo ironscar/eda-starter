@@ -10,18 +10,16 @@ import org.springframework.stereotype.Service;
 import com.eda.springtgt.domain.Task;
 import com.eda.springtgt.domain.TaskEvent;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class ConsumerService {
 
+    // required args constructor creates one constructor with this as param which autowires it automatically
     private final TaskService taskService;
-
-    @Autowired
-    public ConsumerService(TaskService taskService) {
-        this.taskService = taskService;
-    }
 
     @KafkaListener(topics = "TASK-TOPIC")
     public void consumeTask(ConsumerRecord<String, TaskEvent> consumerRecord, Acknowledgment ack) {
@@ -46,5 +44,5 @@ public class ConsumerService {
         }
         ack.acknowledge();
     }
-    
+
 }

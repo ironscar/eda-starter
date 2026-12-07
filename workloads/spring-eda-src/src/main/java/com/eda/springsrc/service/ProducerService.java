@@ -5,17 +5,16 @@ import org.springframework.stereotype.Service;
 
 import com.eda.springsrc.domain.TaskEvent;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor 
 public class ProducerService {
 
+    // required args constructor creates one constructor with this as param which autowires it automatically
     private final KafkaTemplate<String, TaskEvent> kafkaTemplate;
-
-    public ProducerService(KafkaTemplate<String, TaskEvent> kafkaTemplate) {
-        this.kafkaTemplate = kafkaTemplate;
-    }
 
     public void sendTask(TaskEvent taskEvent) {
         log.info("Sending task from producer: {}", taskEvent);

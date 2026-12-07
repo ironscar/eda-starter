@@ -32,7 +32,3 @@
 - Define the corresponding delegate classes for key and value deserialization in `consumer.properties`
 - This will call the error handler if one has been defined whenever the deserialization fails
 - Jackson is fairly permissive so we ought to still validate the actual event structure and value in the listener
-
-## Partition Leader Change
-
-- [TODO]
