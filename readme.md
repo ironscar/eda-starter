@@ -92,3 +92,4 @@ kubectl delete ingress my-eda-ingress
 ```
 
 - May also have to delete the build images and the build-stage containers they end up creating
+  - keep the latest build-stage images to speed up the new image builds that can use the previous layers
