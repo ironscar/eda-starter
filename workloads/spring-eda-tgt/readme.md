@@ -66,11 +66,12 @@
 
 ### Addiitonal scripts
 
+- When we want to start the DB and Kafka containers, we can run `cluster-start.sh`
 - When we have a change in code and we want to directly deploy changes to the cluster, we can use `cluster-rebuild.sh` or `cluster-rebuild-tinet.sh`
 - When we have a change in code but we just want to build and load into cluster but not deploy yet, we can use `cluster-build-load.sh` or `cluster-build-load-tinet.sh`
   - this is useful if multiple workloads have changes and we want to update the parent chart just once after all are done
   - once all are done, we can run `cluster-parent-chart-rebuild.sh` to upgrade the chart installation
-- To unload the parent chart deployment and stop all DB and Kafka containers, we just need to run `cluster-unload.sh` from any one workload
+- To unload the parent chart deployment and stop all DB and Kafka containers, we just need to run `teardown.sh` from any one workload
 
 ### Database connection for kubernetes
 
