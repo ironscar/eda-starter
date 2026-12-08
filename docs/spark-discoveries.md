@@ -63,3 +63,5 @@
   - once we go to Protobuf, we can update it to `Instant` without needing additional config
 - Moreover, if and when we write this to the DB, its safer to set the timezone of the DB to `UTC` using `ALTER DATABASE <dbname> SET timezone = 'UTC'`
   - we can check using `show timezone;`
+- Also, while DB, producer and consumer keep the data in UTC format, the Kafka broker itself stores the data as bytes with the timezone offset and not UTC due to jackson and spring-boot default configs for date-handling
+  - once we go to protobuf, this will also be resolved
