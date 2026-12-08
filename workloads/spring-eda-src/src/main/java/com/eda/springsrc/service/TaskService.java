@@ -11,20 +11,16 @@ import com.eda.springsrc.domain.Task;
 import com.eda.springsrc.domain.TaskEvent;
 import com.eda.springsrc.repository.TaskRepository;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class TaskService {
 
     private final TaskRepository taskRepository;
     private final ProducerService producerService;
-
-    @Autowired
-    public TaskService(TaskRepository taskRepository, ProducerService producerService) {
-        this.taskRepository = taskRepository;
-        this.producerService = producerService;
-    }
 
     public List<Task> getTasks(Integer limit) {
         return taskRepository.findAll(limit);
@@ -53,7 +49,7 @@ public class TaskService {
         if (deletedCount == 0) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found");
         }
-        producerService.sendTask(TaskEvent.builder().id(id).eventType("TASK_DELETE").build());
+        producerService.sendTask(new TaskEvent(id, "TASK_DELETE"));
     }
 
 }

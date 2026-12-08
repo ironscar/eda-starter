@@ -1,6 +1,7 @@
 package com.eda.springtgt.domain;
 
 import java.io.Serializable;
+import java.util.UUID;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,19 +16,14 @@ public class TaskEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    private UUID eventId;
+    private UUID correlationId;
+
     private String userId;
     private String eventType;
     private Integer id;
     private String title;
     private Boolean completed;
-
-    public TaskEvent(Task task, String eventType) {
-        this.userId = task.getUserId();
-        this.eventType = eventType;
-        this.id = task.getId();
-        this.title = task.getTitle();
-        this.completed = task.getCompleted();
-    }
 
     public Task getTask() {
         return Task.builder()

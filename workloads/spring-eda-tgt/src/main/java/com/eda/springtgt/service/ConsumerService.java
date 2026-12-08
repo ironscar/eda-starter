@@ -28,6 +28,8 @@ public class ConsumerService {
         TaskEvent taskEvent = consumerRecord.value();
         Task task = taskEvent.getTask();
 
+        log.info("EventId = {}, CorrelationId = {}", taskEvent.getEventId(), taskEvent.getCorrelationId());
+
         switch(taskEvent.getEventType()) {
             case "TASK_CREATE":
                 taskService.createTask(task);
