@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.eda.springsrc.domain.Task;
+import com.eda.springsrc.model.Task;
 import com.eda.springsrc.service.TaskService;
 
 import lombok.extern.slf4j.Slf4j;

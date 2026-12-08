@@ -4,7 +4,7 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
-import com.eda.springsrc.domain.TaskEvent;
+import com.eda.springsrc.dto.TaskEvent;
 import com.fasterxml.uuid.Generators;
 
 import lombok.RequiredArgsConstructor;

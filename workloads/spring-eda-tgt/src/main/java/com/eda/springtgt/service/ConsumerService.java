@@ -12,8 +12,8 @@ import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
-import com.eda.springtgt.domain.Task;
-import com.eda.springtgt.domain.TaskEvent;
+import com.eda.springtgt.model.Task;
+import com.eda.springtgt.dto.TaskEvent;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

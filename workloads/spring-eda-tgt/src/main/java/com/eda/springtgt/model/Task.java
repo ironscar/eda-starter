@@ -1,4 +1,4 @@
-package com.eda.springtgt.domain;
+package com.eda.springtgt.model;
 
 import java.io.Serializable;
 

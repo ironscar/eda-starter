@@ -26,8 +26,8 @@ spring:
       properties:
         spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
-        spring.json.trusted.packages: com.eda.springtgt.domain
-        spring.json.type.mapping: "com.eda.springsrc.domain.TaskEvent:com.eda.springtgt.domain.TaskEvent" # mapping source and target objects if different packages
+        spring.json.trusted.packages: com.eda.springtgt.dto
+        spring.json.type.mapping: "com.eda.springsrc.dto.TaskEvent:com.eda.springtgt.dto.TaskEvent" # mapping source and target objects if different packages
 
 mybatis:
   mapper-locations: classpath:mappers/*.xml

@@ -1,4 +1,4 @@
-package com.eda.springsrc.domain;
+package com.eda.springsrc.model;
 
 import java.io.Serializable;
 

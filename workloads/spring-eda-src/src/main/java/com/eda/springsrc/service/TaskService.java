@@ -7,8 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.eda.springsrc.domain.Task;
-import com.eda.springsrc.domain.TaskEvent;
+import com.eda.springsrc.model.Task;
+import com.eda.springsrc.dto.TaskEvent;
 import com.eda.springsrc.repository.TaskRepository;
 
 import lombok.RequiredArgsConstructor;

@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.eda.springtgt.domain.Task;
+import com.eda.springtgt.model.Task;
 import com.eda.springtgt.repository.TaskRepository;
 
 import lombok.RequiredArgsConstructor;

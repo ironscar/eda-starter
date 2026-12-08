@@ -5,7 +5,7 @@ import java.util.List;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Repository;
 
-import com.eda.springsrc.domain.Task;
+import com.eda.springsrc.model.Task;
 
 @Repository
 public interface TaskRepository {

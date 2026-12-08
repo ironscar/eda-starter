@@ -1,4 +1,4 @@
-package com.eda.springtgt.domain;
+package com.eda.springtgt.dto;
 
 import java.io.Serializable;
 import java.util.Date;
