@@ -23,6 +23,10 @@
     - `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC --partitions 3 --replication-factor 3`
     - this automatically replicates it across all 3 containers
   - we can start/stop all the kafka containers using `docker compose -f dck-deployments/kafka-deployment.yml start` and `docker compose -f dck-deployments/kafka-deployment.yml stop` respectively
+- By default, it creates one partition
+  - to increase the number of partitions, we can log into one of the brokers and run `kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic TASK-TOPIC --partitions 4` to set it to 4
+  - we can confirm this by running `kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic TASK-TOPIC`
+  - we cannot alter replication factor the same way though, this only works for partition count
 
 - We can check current offset of a consumer group for topic with `kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group <group-name>` after logging into the broker container
 

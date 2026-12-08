@@ -42,3 +42,14 @@
   - virtual threads only help listeners if there is a REST API or DB call in it when the virtual thread can be unmounted during wait
 - If we are using `CompleteableFuture.supplyAsync`, then we need to use an executor for it
   - we can autowire the auto-configured `TaskExecutor` when `threads.virtual.enabled: true` is set
+
+## Concurrency
+
+- Concurrency can be at a thread-level where we can:
+  - set the global `spring.kafka.listener.concurrency` property
+  - override the per-listener concurrency in the `@KafkaListener` annotation with the `concurrency` parameter
+- Concurrency can also be at an app-level where we can have:
+  - multiple producers distributing the production load
+  - multiple consumers, each subscribed to a dedicated partition, to distribute consumption load
+- Each concurrent listener of the consumer subscribes to its own partition
+  - 2 concurrent listeners for 2 instances of consumer implies we must have atleast 4 partitions in the topic

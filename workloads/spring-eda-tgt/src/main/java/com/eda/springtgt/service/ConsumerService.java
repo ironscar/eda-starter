@@ -2,7 +2,6 @@ package com.eda.springtgt.service;
 
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Service;
@@ -21,7 +20,7 @@ public class ConsumerService {
     // required args constructor creates one constructor with this as param which autowires it automatically
     private final TaskService taskService;
 
-    @KafkaListener(topics = "TASK-TOPIC")
+    @KafkaListener(topics = "TASK-TOPIC", concurrency = "2")
     public void consumeTask(ConsumerRecord<String, TaskEvent> consumerRecord, Acknowledgment ack) {
         log.info("Received task on consumer: topic={}, key={}, value={}, offset={}, partition={}", 
             consumerRecord.topic(), consumerRecord.key(), consumerRecord.value(), consumerRecord.offset(), consumerRecord.partition());

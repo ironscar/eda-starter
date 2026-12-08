@@ -4,8 +4,8 @@
 
 # Override values in subchart spring-eda-src
 spring-edasrc-chart:
-  replicaCount: 1
+  replicaCount: 2
 
 # Override values in subchart spring-eda-tgt
 spring-edatgt-chart:
-  replicaCount: 1
+  replicaCount: 2
