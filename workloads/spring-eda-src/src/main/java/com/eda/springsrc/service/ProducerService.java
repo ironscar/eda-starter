@@ -1,9 +1,11 @@
 package com.eda.springsrc.service;
 
+import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 import com.eda.springsrc.domain.TaskEvent;
+import com.fasterxml.uuid.Generators;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +20,11 @@ public class ProducerService {
 
     public void sendTask(TaskEvent taskEvent) {
         log.info("Sending task from producer: {}", taskEvent);
-        kafkaTemplate.send("TASK-TOPIC", taskEvent.getId().toString(), taskEvent)
+
+        ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("TASK-TOPIC", taskEvent.getId().toString(), taskEvent);
+        rec.headers().add("X-Service-Correlation-Id", taskEvent.getCorrelationId().toString().getBytes());
+
+        kafkaTemplate.send(rec)
             .whenComplete((result, ex) -> {
                 if (ex == null) {
                     log.info("Task sent to offset: {}", result.getRecordMetadata().offset());

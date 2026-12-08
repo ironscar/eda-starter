@@ -53,3 +53,13 @@
   - multiple consumers, each subscribed to a dedicated partition, to distribute consumption load
 - Each concurrent listener of the consumer subscribes to its own partition
   - 2 concurrent listeners for 2 instances of consumer implies we must have atleast 4 partitions in the topic
+
+## CorrelationId considerations
+
+- EventId should be in payload but correlationId should be in headers
+  - eventId helps with idempotency checks but correlationId is only for debugging purposes
+- To generate eventId and correlationId based on the same time, we use the same UUID generator based on a single event creation time
+  - currently we have to keep the event creation time as `Date` as Jackson cannot handle `Instant` natively and needs additional config
+  - once we go to Protobuf, we can update it to `Instant` without needing additional config
+- Moreover, if and when we write this to the DB, its safer to set the timezone of the DB to `UTC` using `ALTER DATABASE <dbname> SET timezone = 'UTC'`
+  - we can check using `show timezone;`

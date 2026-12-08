@@ -1,9 +1,13 @@
 package com.eda.springsrc.domain;
 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.UUID;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.uuid.Generators;
+import com.fasterxml.uuid.UUIDClock;
+import com.fasterxml.uuid.impl.TimeBasedEpochGenerator;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -18,42 +22,52 @@ public class TaskEvent implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private UUID eventId;
+    @JsonIgnore
     private UUID correlationId;
 
+    private UUID eventId;
     private String userId;
     private String eventType;
     private Integer id;
     private String title;
     private Boolean completed;
+    private Date eventCreatedTs;
 
-    public TaskEvent(Task task, String eventType) {
-        generateEventAndCorrelationUUIDs();
-        this.userId = task.getUserId();
-        this.eventType = eventType;
-        this.id = task.getId();
-        this.title = task.getTitle();
-        this.completed = task.getCompleted();
+    public TaskEvent(Task task, String taskEventType) {
+        generateEventIds();
+        userId = task.getUserId();
+        eventType = taskEventType;
+        id = task.getId();
+        title = task.getTitle();
+        completed = task.getCompleted();
     }
 
-    public TaskEvent(int taskId, String eventType) {
-        generateEventAndCorrelationUUIDs();
-        this.id = taskId;
-        this.eventType = eventType;
+    public TaskEvent(int taskId, String taskEventType) {
+        generateEventIds();
+        id = taskId;
+        eventType = taskEventType;
     }
 
     public Task getTask() {
         return Task.builder()
-                .userId(this.userId)
-                .id(this.id)
-                .title(this.title)
-                .completed(this.completed)
+                .userId(userId)
+                .id(id)
+                .title(title)
+                .completed(completed)
                 .build();
     }
 
-    private void generateEventAndCorrelationUUIDs() {
-        eventId = Generators.timeBasedEpochGenerator().generate();
-        correlationId = Generators.timeBasedEpochGenerator().generate();
+    private void generateEventIds() {
+        // Make sure that the eventId, correlationId and eventCreatedTs are all based on the same time instant at UTC+0 which is zone-agnostic
+        eventCreatedTs = new Date();
+        TimeBasedEpochGenerator ug = Generators.timeBasedEpochGenerator(null, new UUIDClock() {
+            @Override
+            public long currentTimeMillis() {
+                return eventCreatedTs.getTime();
+            }
+        });
+        eventId = ug.generate();
+        correlationId = ug.generate();
     }
 
 }
