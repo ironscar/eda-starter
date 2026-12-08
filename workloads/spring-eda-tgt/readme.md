@@ -31,7 +31,6 @@
 
 ### Dockerfile
 
-- Could only find Maven for JDK21 in artifactory so have to update JDK in POM to 21 but we will run it with JRE25
 - We can run `run/dck-rebuild.sh` or `run/dck-rebuild-tinet.sh` to build the image depending on if we are inside or outside of TI network respectively
   - they each use a different Dockerfile
   - try and keep the last `<none>` tagged image for each of these as this includes the docker layer for the maven build
