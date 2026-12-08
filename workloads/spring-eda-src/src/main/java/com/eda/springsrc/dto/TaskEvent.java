@@ -14,6 +14,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import com.eda.springsrc.model.Task;
+
 @Data
 @Builder
 @AllArgsConstructor

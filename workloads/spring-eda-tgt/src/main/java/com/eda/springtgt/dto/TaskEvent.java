@@ -9,6 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import com.eda.springtgt.model.Task;
+
 @Data
 @Builder
 @AllArgsConstructor
