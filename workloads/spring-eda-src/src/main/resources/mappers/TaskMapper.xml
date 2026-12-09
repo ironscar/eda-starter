@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.eda.springsrc.repository.TaskRepository">
 
-    <resultMap id="TaskMap" type="com.eda.springsrc.domain.Task">
+    <resultMap id="TaskMap" type="com.eda.springsrc.model.Task">
         <id property="id" column="id" />
         <result property="title" column="title" />
         <result property="completed" column="completed" />
