@@ -11,19 +11,16 @@ import org.springframework.web.bind.annotation.RestController;
 import com.eda.springtgt.model.Task;
 import com.eda.springtgt.service.TaskService;
 
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
 @RequestMapping("/api")
+@RequiredArgsConstructor
 public class TaskController {
 
     private final TaskService taskService;
-
-    @Autowired
-    public TaskController(TaskService taskService) {
-        this.taskService = taskService;
-    }
 
     @GetMapping("/demo")
     public String demo() {

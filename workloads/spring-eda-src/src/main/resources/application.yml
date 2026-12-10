@@ -1,3 +1,8 @@
+server:
+  servlet:
+    context-path: /spring-eda-src
+  port: 8081
+
 spring:
   application:
     name: spring-eda-src
@@ -50,8 +55,3 @@ management:
         http.server.requests: true
       slo:
         http.server.requests: 50ms,100ms,200ms,500ms,1s,2s
-
-server:
-  servlet:
-    context-path: /spring-eda-src
-  port: 8081

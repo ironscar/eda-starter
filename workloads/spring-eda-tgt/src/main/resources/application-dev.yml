@@ -1,0 +1,19 @@
+# logging:
+#   level:
+#     root: DEBUG # enable for debugging if required
+#     com.eda.springtgt: DEBUG # enable for debugging if required
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env,configprops,prometheus
+  endpoint:
+    health:
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces

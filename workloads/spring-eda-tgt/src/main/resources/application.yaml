@@ -1,6 +1,16 @@
+server:
+  servlet:
+    context-path: /spring-eda-tgt
+  port: 8082
+
 spring:
   application:
     name: spring-eda-tgt
+  profiles:
+    active: dev
+  mvc:
+    problemdetails:
+      enabled: true
   threads:
     virtual:
       enabled: true # enable default virtual threads for the application
@@ -32,7 +42,26 @@ spring:
 mybatis:
   mapper-locations: classpath:mappers/*.xml
 
-server:
-  servlet:
-    context-path: /spring-eda-tgt
-  port: 8082
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    show-common-extensions: true
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
+      env: ${ENVIRONMENT:local}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 50ms,100ms,200ms,500ms,1s,2s
