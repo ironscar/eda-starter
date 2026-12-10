@@ -25,7 +25,6 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class ConsumerService {
 
-    // required args constructor creates one constructor with this as param which autowires it automatically
     private final TaskService taskService;
 
     @KafkaListener(topics = "TASK-TOPIC", concurrency = "2")
@@ -35,10 +34,12 @@ public class ConsumerService {
         @Header(KafkaHeaders.RECEIVED_KEY) String key,
         @Header(KafkaHeaders.OFFSET) long offset,
         @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
+        @Header(KafkaHeaders.RECEIVED_TIMESTAMP) long eventCreatedTs,
         @Header("X-Service-Correlation-Id") String correlationId,
         Acknowledgment ack) {
+        // use timestamp header to guage queue delay without having to look into payload
         log.info("Received task on consumer: {}, {}, {}, {}, {}, {}", kv("topic", topic), kv("key", key), kv("value", taskEvent), 
-            kv("offset", offset), kv("partition", partition), kv("receivedTs", Instant.now()));
+            kv("offset", offset), kv("partition", partition), kv("queueDelayMs", Instant.now().toEpochMilli() - eventCreatedTs));
 
         Task task = taskEvent.getTask();
         log.info("EventId and CorrelationId: {}, {}", kv("EventId", taskEvent.getEventId()), kv("CorrelationId", UUID.fromString(correlationId)));

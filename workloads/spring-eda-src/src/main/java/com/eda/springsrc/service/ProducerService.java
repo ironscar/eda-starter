@@ -17,13 +17,13 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor 
 public class ProducerService {
 
-    // required args constructor creates one constructor with this as param which autowires it automatically
     private final KafkaTemplate<String, TaskEvent> kafkaTemplate;
 
     public void sendTask(TaskEvent taskEvent) {
         log.info("Publish task event to Producer: {}", kv("taskEvent", taskEvent));
 
-        ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("TASK-TOPIC", taskEvent.getId().toString(), taskEvent);
+        // pass time of event creation into record to be injected as header to guage queue delay on consumer end without having to deserialize payload
+        ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("TASK-TOPIC", null, taskEvent.getEventCreatedTs().getTime(), taskEvent.getId().toString(), taskEvent);
         rec.headers().add("X-Service-Correlation-Id", taskEvent.getCorrelationId().toString().getBytes());
 
         kafkaTemplate.send(rec)
