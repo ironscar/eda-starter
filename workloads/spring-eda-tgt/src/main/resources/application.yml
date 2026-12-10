@@ -3,6 +3,10 @@ server:
     context-path: /spring-eda-tgt
   port: 8082
 
+logging:
+  level:
+    root: INFO
+
 spring:
   application:
     name: spring-eda-tgt
