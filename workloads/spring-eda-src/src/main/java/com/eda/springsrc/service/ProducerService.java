@@ -1,5 +1,7 @@
 package com.eda.springsrc.service;
 
+import static net.logstash.logback.argument.StructuredArguments.kv;
+
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -19,7 +21,7 @@ public class ProducerService {
     private final KafkaTemplate<String, TaskEvent> kafkaTemplate;
 
     public void sendTask(TaskEvent taskEvent) {
-        log.info("Sending task from producer: {}", taskEvent);
+        log.info("ProducerService::sendTask()", kv("message", "Publish task event to Producer"), kv("taskEvent", taskEvent));
 
         ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("TASK-TOPIC", taskEvent.getId().toString(), taskEvent);
         rec.headers().add("X-Service-Correlation-Id", taskEvent.getCorrelationId().toString().getBytes());
@@ -27,9 +29,9 @@ public class ProducerService {
         kafkaTemplate.send(rec)
             .whenComplete((result, ex) -> {
                 if (ex == null) {
-                    log.info("Task sent to offset: {}", result.getRecordMetadata().offset());
+                    log.info("ProducerService::sendTask()", kv("message", "Task sent to offset"), kv("offset", result.getRecordMetadata().offset()));
                 } else {
-                    log.error("Failed to send task due to: {}", ex.getMessage());
+                    log.error("ProducerService::sendTask()", kv("message", "Failed to send task"), kv("error", ex.getMessage()));
                 }
             });
     }
