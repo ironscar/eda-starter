@@ -27,7 +27,7 @@ public class ConsumerService {
 
     private final TaskService taskService;
 
-    @KafkaListener(topics = "TASK-TOPIC", concurrency = "2")
+    @KafkaListener(topics = "task-topic", concurrency = "2")
     public void consumeTask(
         @Payload() TaskEvent taskEvent,
         @Header(KafkaHeaders.RECEIVED_TOPIC) String topic,

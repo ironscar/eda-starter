@@ -23,7 +23,7 @@ public class ProducerService {
         log.info("Publish task event to Producer: {}", kv("taskEvent", taskEvent));
 
         // pass time of event creation into record to be injected as header to guage queue delay on consumer end without having to deserialize payload
-        ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("TASK-TOPIC", null, taskEvent.getEventCreatedTs().getTime(), taskEvent.getId().toString(), taskEvent);
+        ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("task-topic", null, taskEvent.getEventCreatedTs().getTime(), taskEvent.getId().toString(), taskEvent);
         rec.headers().add("X-Service-Correlation-Id", taskEvent.getCorrelationId().toString().getBytes());
 
         kafkaTemplate.send(rec)

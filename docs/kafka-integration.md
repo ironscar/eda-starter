@@ -13,19 +13,19 @@
   - `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` specifies if data is encrypted or not across what channels
   - Now to manage topics, we can login to the container using `docker exec -it kafka /bin/bash`
     - we can list topics using `kafka-topics.sh --bootstrap-server localhost:9092 --list`
-    - we can create a topic using `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC`
-    - we can delete topics using `kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic TASK_TOPIC`
+    - we can create a topic using `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic task-topic`
+    - we can delete topics using `kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic task-topic`
   - We can remove this singular container as we will create a 3-node cluster next
 
 - Run the kafka cluster as multiple brokers with docker compose
   - create the kafka cluster using `docker compose -f dck-deployments/kafka-deployment.yml up -d`
   - create the topic by logging into one container and running below command
-    - `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic TASK-TOPIC --partitions 3 --replication-factor 3`
+    - `kafka-topics.sh --bootstrap-server localhost:9092 --create --topic task-topic --partitions 3 --replication-factor 3`
     - this automatically replicates it across all 3 containers
   - we can start/stop all the kafka containers using `docker compose -f dck-deployments/kafka-deployment.yml start` and `docker compose -f dck-deployments/kafka-deployment.yml stop` respectively
 - By default, it creates one partition
-  - to increase the number of partitions, we can log into one of the brokers and run `kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic TASK-TOPIC --partitions 4` to set it to 4
-  - we can confirm this by running `kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic TASK-TOPIC`
+  - to increase the number of partitions, we can log into one of the brokers and run `kafka-topics.sh --bootstrap-server localhost:9092 --alter --topic task-topic --partitions 4` to set it to 4
+  - we can confirm this by running `kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic task-topic`
   - we cannot alter replication factor the same way though, this only works for partition count
 
 - We can check current offset of a consumer group for topic with `kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group <group-name>` after logging into the broker container
