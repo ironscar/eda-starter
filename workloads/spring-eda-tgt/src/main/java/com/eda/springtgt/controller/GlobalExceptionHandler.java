@@ -18,7 +18,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleGlobalException(Exception ex, WebRequest request) {
-        log.error("Unexpected error occurred", kv("error", ex.getMessage()), ex);
+        log.error("Unexpected error occurred: {}, {}", kv("error", ex.getMessage()), ex);
 
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
             HttpStatus.INTERNAL_SERVER_ERROR,

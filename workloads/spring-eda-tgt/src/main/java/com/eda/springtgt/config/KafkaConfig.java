@@ -25,14 +25,14 @@ public class KafkaConfig {
             // method to handle the error after all retries are exhausted
             (message, ex) -> {
                 // this is usually where you would also write it to a DB as failed record or publish to a DLT
-                log.error("Retries exhausted for message", kv("message", message), kv("ex",ex));
+                log.error("Retries exhausted for : {}, {}", kv("message", message), kv("ex",ex));
             }
         );
 
         // set backoff strategy
         errorHandler.setBackOffFunction(
             (message, ex) -> {
-                log.warn("Error processing message, will retry after backoff", kv("message", message), kv("ex",ex));
+                log.warn("Error processing message, will retry after backoff: {}, {}", kv("message", message), kv("ex",ex));
                 if (ex instanceof CustomException) {
                     log.warn("CustomException encountered... waiting for 2 seconds before retrying");
                     return new FixedBackOff(2000L, 2L); // 2s fixed interval, 2 retries for this type of exception

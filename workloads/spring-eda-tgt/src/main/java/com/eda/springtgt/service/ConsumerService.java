@@ -37,11 +37,11 @@ public class ConsumerService {
         @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
         @Header("X-Service-Correlation-Id") String correlationId,
         Acknowledgment ack) {
-        log.info("Received task on consumer", kv("topic", topic), kv("key", key), kv("value", taskEvent), 
+        log.info("Received task on consumer: {}, {}, {}, {}, {}, {}", kv("topic", topic), kv("key", key), kv("value", taskEvent), 
             kv("offset", offset), kv("partition", partition), kv("receivedTs", Instant.now()));
 
         Task task = taskEvent.getTask();
-        log.info("EventId and CorrelationId", kv("EventId", taskEvent.getEventId()), kv("CorrelationId", UUID.fromString(correlationId)));
+        log.info("EventId and CorrelationId: {}, {}", kv("EventId", taskEvent.getEventId()), kv("CorrelationId", UUID.fromString(correlationId)));
 
         switch(taskEvent.getEventType()) {
             case "TASK_CREATE":
@@ -54,7 +54,7 @@ public class ConsumerService {
                 taskService.deleteTask(task.getId());
                 break;
             default:
-                log.warn("Unknown event type", kv("taskEventType", taskEvent.getEventType()));
+                log.warn("Unknown event type: {}", kv("taskEventType", taskEvent.getEventType()));
         }
         ack.acknowledge();
     }

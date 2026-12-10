@@ -21,7 +21,7 @@ public class ProducerService {
     private final KafkaTemplate<String, TaskEvent> kafkaTemplate;
 
     public void sendTask(TaskEvent taskEvent) {
-        log.info("Publish task event to Producer", kv("taskEvent", taskEvent));
+        log.info("Publish task event to Producer: {}", kv("taskEvent", taskEvent));
 
         ProducerRecord<String, TaskEvent> rec = new ProducerRecord<>("TASK-TOPIC", taskEvent.getId().toString(), taskEvent);
         rec.headers().add("X-Service-Correlation-Id", taskEvent.getCorrelationId().toString().getBytes());
@@ -29,9 +29,9 @@ public class ProducerService {
         kafkaTemplate.send(rec)
             .whenComplete((result, ex) -> {
                 if (ex == null) {
-                    log.info("Task sent to topic with offset", kv("offset", result.getRecordMetadata().offset()));
+                    log.info("Task sent to topic with offset: {}", kv("offset", result.getRecordMetadata().offset()));
                 } else {
-                    log.error("Failed to send task to topic", kv("error", ex.getMessage()));
+                    log.error("Failed to send task to topic: {}", kv("error", ex.getMessage()));
                 }
             });
     }
