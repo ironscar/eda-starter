@@ -1,0 +1,61 @@
+name: redpanda
+
+networks:
+  kdnet:
+    driver: bridge
+    external: true
+
+services:
+  redpanda-0:
+    container_name: redpanda-0
+    image: artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+    ports:
+      - "9084:9084"
+      - "9087:9087"
+    command:
+      - redpanda
+      - start
+      - --node-id=0
+      - --kafka-addr=internal://0.0.0.0:9092,external_host://0.0.0.0:9084,external_k8s://0.0.0.0:9087
+      - --advertise-kafka-addr=internal://redpanda-0:9092,external_host://localhost:9084,external_k8s://host.rancher-desktop.internal:9087
+      - --rpc-addr=redpanda-0:33145
+      - --advertise-rpc-addr=redpanda-0:33145
+      - --seeds=redpanda-0:33145,redpanda-1:33145,redpanda-2:33145
+    networks:
+      - kdnet
+
+  redpanda-1:
+    container_name: redpanda-1
+    image: artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+    ports:
+      - "9085:9085"
+      - "9088:9088"
+    command:
+      - redpanda
+      - start
+      - --node-id=1
+      - --kafka-addr=internal://0.0.0.0:9092,external_host://0.0.0.0:9085,external_k8s://0.0.0.0:9088
+      - --advertise-kafka-addr=internal://redpanda-1:9092,external_host://localhost:9085,external_k8s://host.rancher-desktop.internal:9088
+      - --rpc-addr=redpanda-1:33145
+      - --advertise-rpc-addr=redpanda-1:33145
+      - --seeds=redpanda-0:33145,redpanda-1:33145,redpanda-2:33145
+    networks:
+      - kdnet
+
+  redpanda-2:
+    container_name: redpanda-2
+    image: artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+    ports:
+      - "9086:9086"
+      - "9089:9089"
+    command:
+      - redpanda
+      - start
+      - --node-id=2
+      - --kafka-addr=internal://0.0.0.0:9092,external_host://0.0.0.0:9086,external_k8s://0.0.0.0:9089
+      - --advertise-kafka-addr=internal://redpanda-2:9092,external_host://localhost:9086,external_k8s://host.rancher-desktop.internal:9089
+      - --rpc-addr=redpanda-2:33145
+      - --advertise-rpc-addr=redpanda-2:33145
+      - --seeds=redpanda-0:33145,redpanda-1:33145,redpanda-2:33145
+    networks:
+      - kdnet

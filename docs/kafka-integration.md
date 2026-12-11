@@ -32,7 +32,19 @@
 
 - The app-specific configurations are covered in their respective `workloads/*/readme.md`
 
+## RedPanda Migration
+
+- We can use `docker compose -f dck-deployments/redpanda-deployment.yml up -d` to create the redpanda cluster
+  - uses the `artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest` image
+  - follows the same idea more or less, but instead of env vars, it takes a command
+  - it also communicates over RPC and takes seeds to understand its own cluster where the controller is completely abstracted from us
+  - we also update the external port mappings so that it doesn't conflict with the current kafka cluster
+  - the apps would also need prop updates to their bootstrap servers for host and k8s to work with the new cluster but everything else remains the same
+- Create topics using `rpk topic create task-topic --partitions 4 --replicas 3`
+- Describe topics using `rpk topic describe task-topic`
+- Delete topics using `rpk topic delete task-topic`
+
 ## Best Practices
 
 - Topics shouldn't be created by the transactional application themselves
-- Name topics without underscores as these may conflict with internal topics
+- Name topics in lowercase and without underscores as these may conflict with internal topics
