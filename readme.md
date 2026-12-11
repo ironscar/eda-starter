@@ -28,16 +28,19 @@ docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
 docker pull artifactory.itg.ti.com/docker-atbp-local/library/maven_openjdk25_alpine:1.2.0
 docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine
 docker pull artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
+docker pull docker pull artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
 
 # Create static docker resources
 docker network create kdnet
 docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
 docker compose -f dck-deployments/kafka-deployment.yml up -d
+docker compose -f dck-deployments/redpanda-deployment.yml up -d
 
 # Create kubernetes resources
 kubectl apply -f k8s-deployments/ingress.yaml
 
 # Create dynamic docker resources (to be repeated whenever there are code changes in apps)
+# More scripts created under workloads/*/run for faster setup (check readmes of each workload)
 cd workloads/spring-eda-src
 sh run/dck-rebuild-tinet.sh
 sh run/cluster-load.sh
@@ -57,6 +60,7 @@ helm install eda-stack eda-stack-chart-0.1.0.tgz
 ```bash
 # Start static docker containers if not already running
 docker compose -f dck-deployments/kafka-deployment.yml start
+docker compose -f dck-deployments/redpanda-deployment.yml start
 docker start pgdb1
 
 # Install helm parent chart (if not already running on cluster)
@@ -86,6 +90,7 @@ helm uninstall eda-stack
 # stop static docker resources
 docker stop pgdb1
 docker compose -f dck-deployments/kafka-deployment.yml stop
+docker compose -f dck-deployments/redpanda-deployment.yml stop
 
 # optional if want to get rid of entire setup
 kubectl delete ingress my-eda-ingress
