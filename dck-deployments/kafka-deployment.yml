@@ -8,7 +8,7 @@ networks:
 services:
   kafka-0:
     container_name: kafka-0
-    image: artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
+    image: <Kafka_v3.9>
     ports:
       - "9094:9094"
       - "9097:9097"
@@ -27,7 +27,7 @@ services:
 
   kafka-1:
     container_name: kafka-1
-    image: artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
+    image: <Kafka_v3.9>
     ports:
       - "9095:9095"
       - "9098:9098"
@@ -46,7 +46,7 @@ services:
 
   kafka-2:
     container_name: kafka-2
-    image: artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
+    image: <Kafka_v3.9>
     ports:
       - "9096:9096"
       - "9099:9099"

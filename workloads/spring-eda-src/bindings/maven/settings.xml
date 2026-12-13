@@ -269,125 +269,12 @@ under the License.
 	  <profile>
 		<repositories>
 		
-		  <repository>
-			<snapshots>
-			  <enabled>false</enabled>
-			</snapshots>
-			<id>central</id>
-			<name>libs-release</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-release</url>
-		  </repository>
-		
-		  <repository>
-			<snapshots />
-			<id>libs-release-local</id>
-			<name>libs-release-local</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-release-local</url>
-		  </repository>
-		
-		  <repository>
-			<snapshots />
-			<id>dc-stage-local</id>
-			<name>libs-dc-stage-local</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-dc-stage-local</url>
-		  </repository>
-		  
-		  <repository>
-			<snapshots />
-			<id>snapshots</id>
-			<name>libs-snapshot</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-snapshot</url>
-		  </repository>
-		  
-		  <repository>
-			<snapshots>
-			  <enabled>false</enabled>
-			</snapshots>
-			<id>dc-central</id>
-			<name>libs-dc-release</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-dc-release</url>
-		  </repository>
-		  
-		  <repository>
-			<snapshots />
-			<id>dc-snapshots</id>
-			<name>libs-dc-snapshot</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-dc-snapshot</url>
-		  </repository>
-		  
-		  <repository>
-			<snapshots />
-			<id>dc-snapshots-local</id>
-			<name>libs-dc-snapshot-local</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-dc-snapshot-local</url>
-		  </repository>
-		  
-		  <repository>
-			<snapshots>
-			  <enabled>false</enabled>
-			</snapshots>
-			<id>odt-central</id>
-			<name>libs-odt-release</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-odt-release</url>
-		  </repository>
-		  
-		  <repository>
-			<snapshots />
-			<id>odt-snapshots</id>
-			<name>libs-odt-snapshot</name>
-			<url>https://artifactory.itg.ti.com/artifactory/libs-odt-snapshot</url>
-		  </repository>
+		  <!-- corporate repos -->
 		  
 		</repositories>
 		<pluginRepositories>
 		  
-		  <pluginRepository>
-			<snapshots>
-			  <enabled>false</enabled>
-			</snapshots>
-			<id>central</id>
-			<name>plugins-release</name>
-			<url>https://artifactory.itg.ti.com/artifactory/plugins-release</url>
-		  </pluginRepository>
-		  
-		  <pluginRepository>
-			<snapshots />
-			<id>snapshots</id>
-			<name>plugins-snapshot</name>
-			<url>https://artifactory.itg.ti.com/artifactory/plugins-snapshot</url>
-		  </pluginRepository>
-		  
-		  <pluginRepository>
-			<snapshots>
-			  <enabled>false</enabled>
-			</snapshots>
-			<id>dc-central</id>
-			<name>plugins-dc-release</name>
-			<url>https://artifactory.itg.ti.com/artifactory/plugins-dc-release</url>
-		  </pluginRepository>
-		  
-		  <pluginRepository>
-			<snapshots />
-			<id>dc-snapshots</id>
-			<name>plugins-dc-snapshot</name>
-			<url>https://artifactory.itg.ti.com/artifactory/plugins-dc-snapshot</url>
-		  </pluginRepository>
-		  
-		  <pluginRepository>
-			<snapshots>
-			  <enabled>false</enabled>
-			</snapshots>
-			<id>odt-central</id>
-			<name>plugins-odt-release</name>
-			<url>https://artifactory.itg.ti.com/artifactory/plugins-odt-release</url>
-		  </pluginRepository>
-		  
-		  <pluginRepository>
-			<snapshots />
-			<id>odt-snapshots</id>
-			<name>plugins-odt-snapshot</name>
-			<url>https://artifactory.itg.ti.com/artifactory/plugins-odt-snapshot</url>
-		  </pluginRepository>
+		  <!-- corporate plugin repos -->
 		  
 		</pluginRepositories>
 		<id>artifactory</id>

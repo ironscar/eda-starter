@@ -8,7 +8,7 @@ networks:
 services:
   redpanda-0:
     container_name: redpanda-0
-    image: artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+    image: <RedPanda>
     ports:
       - "9084:9084"
       - "9087:9087"
@@ -26,7 +26,7 @@ services:
 
   redpanda-1:
     container_name: redpanda-1
-    image: artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+    image: <RedPanda>
     ports:
       - "9085:9085"
       - "9088:9088"
@@ -44,7 +44,7 @@ services:
 
   redpanda-2:
     container_name: redpanda-2
-    image: artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+    image: <RedPanda>
     ports:
       - "9086:9086"
       - "9089:9089"

@@ -31,7 +31,7 @@
 
 ### Dockerfile
 
-- We can run `run/dck-rebuild.sh` or `run/dck-rebuild-tinet.sh` to build the image depending on if we are inside or outside of TI network respectively
+- We can run `run/dck-rebuild.sh` or `run/dck-rebuild-tinet.sh` to build the image depending on if we are inside or outside of corporate network respectively
   - they each use a different Dockerfile
   - try and keep the last `<none>` tagged image for each of these as this includes the docker layer for the maven build
     - this allows reusing that layer quickly instead of redownloading it which takes a lot of time

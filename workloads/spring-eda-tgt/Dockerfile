@@ -1,5 +1,5 @@
 # build stage
-FROM artifactory.itg.ti.com/docker-atbp-local/library/maven_openjdk25_alpine:1.2.0 AS build
+FROM <MAVEN_JDK25> AS build
 
 # create app directory and go into it
 WORKDIR /application
@@ -14,7 +14,7 @@ RUN mvn clean package -DskipTests
 # ------------------------------------------------------------------------------------- #
 
 # run stage
-FROM artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine
+FROM <JRE25>
 
 # create app directory and go into it
 WORKDIR /app

@@ -3,7 +3,7 @@
 ## Kafka setup
 
 - Run the kafka container as single broker with host app connections
-  - `docker run -d --network kdnet --name kafka -p 9094:9094 -e KAFKA_CFG_NODE_ID=0 -e KAFKA_CFG_PROCESS_ROLES=controller,broker -e KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL_HOST://:9094 -e KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL_HOST://localhost:9094 -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093 -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL_HOST:PLAINTEXT artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4`
+  - `docker run -d --network kdnet --name kafka -p 9094:9094 -e KAFKA_CFG_NODE_ID=0 -e KAFKA_CFG_PROCESS_ROLES=controller,broker -e KAFKA_CFG_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL_HOST://:9094 -e KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092,EXTERNAL_HOST://localhost:9094 -e KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@kafka:9093 -e KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL_HOST:PLAINTEXT <Kakfa_v3.9>`
   - `KAFKA_CFG_NODE_ID` specifies the unique id of each node in a Kafka cluster
   - `KAFKA_CFG_PROCESS_ROLES` specifies the container to run in dual-role, both as broker and controller
   - `KAFKA_CFG_LISTENERS` specifies regular traffic is on port 9092 and controller voting traffic is on 9093
@@ -35,7 +35,7 @@
 ## RedPanda Migration
 
 - We can use `docker compose -f dck-deployments/redpanda-deployment.yml up -d` to create the redpanda cluster
-  - uses the `artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest` image
+  - uses the `<RedPanda>` image
   - follows the same idea more or less, but instead of env vars, it takes a command
   - it also communicates over RPC and takes seeds to understand its own cluster where the controller is completely abstracted from us
   - we also update the external port mappings so that it doesn't conflict with the current kafka cluster

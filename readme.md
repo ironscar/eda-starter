@@ -1,12 +1,10 @@
-# TI EDA Starter
+# EDA Starter
 
 This project is for looking into event-driven architectures and patterns
 
 ## Main Branches
 
-- `master`: Base branch with producer and consumer Spring Boot apps
-- `kafka-starter`: Kafka integration with Spring Boot apps
-- `sns-starter`: SNS integration with Spring Boot apps
+- `kafka-master`: Kafka integration with Spring Boot apps
 
 ## Main Folders
 
@@ -24,15 +22,15 @@ This project is for looking into event-driven architectures and patterns
 
 ```bash
 # Pull all images
-docker pull artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
-docker pull artifactory.itg.ti.com/docker-atbp-local/library/maven_openjdk25_alpine:1.2.0
-docker pull artifactory.itg.ti.com/docker-public-local/eclipse-temurin:25_36-jre-alpine
-docker pull artifactory.itg.ti.com/docker-public-local/bitnami/kafka:3.9.0-debian-12-r4
-docker pull docker pull artifactory.itg.ti.com/docker-public/redpandadata/redpanda:latest
+docker pull <Postgres_v18>
+docker pull <Maven_JDK25>
+docker pull <JRE25>
+docker pull <Kafka_v3.9>
+docker pull <RedPanda>
 
 # Create static docker resources
 docker network create kdnet
-docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql artifactory.itg.ti.com/docker-public/postgres:18.1-alpine
+docker run -d -p 5432:5432 --name pgdb1 --network kdnet -e POSTGRES_PASSWORD=postgrespass --mount source=pgdata1,target=/var/lib/postgresql <Postgresv18>
 docker compose -f dck-deployments/kafka-deployment.yml up -d
 docker compose -f dck-deployments/redpanda-deployment.yml up -d
 
